@@ -6,4 +6,10 @@ AI-assisted practice project with synthetic data only. Built for a backend devel
 
 API: `GET /api/health`, `POST /api/keys`, `GET/DELETE /api/keys/<name>`, `POST /api/keys/<name>/hit`.
 
-Run tests: `pip install flask pytest && pytest -q` (7 tests).
+Run tests: `pip install flask pytest && pytest -q` (8 tests).
+
+## Check the demo
+
+[Open the service health check](https://rategate-sable.vercel.app/api/health). Use fictional examples only. The hosted database is temporary.
+
+Use a name such as `demo-app` that fits in a single URL segment. A slash, a standalone dot or two dots are rejected when creating a key.

@@ -81,3 +81,10 @@ def test_stats_and_delete(c):
     assert c.delete("/api/keys/app").status_code == 200
     assert c.get("/api/keys/app").status_code == 404
     assert c.delete("/api/keys/app").status_code == 404
+
+
+def test_key_names_must_work_as_route_segments(c):
+    for payload in [["demo"], {"name": None}, {"name": "a/b"}, {"name": ".."}]:
+        assert c.post("/api/keys", json=payload).status_code == 400
+    assert c.post("/api/keys", json={"name": "Demo-App"}).status_code == 201
+    assert c.get("/api/keys/demo-app").status_code == 200

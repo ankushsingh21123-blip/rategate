@@ -49,7 +49,12 @@ def create_app(db_path=None, clock=time.time, capacity=5, refill_per_sec=0.5):
 
     @app.post("/api/keys")
     def create_key():
-        name = str((request.get_json(silent=True) or {}).get("name", "")).strip().lower()
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict) or not isinstance(payload.get("name"), str):
+            return err("name must be a string")
+        name = payload["name"].strip().lower()
+        if "/" in name or name in (".", ".."):
+            return err("name must be a single URL path segment")
         if not name or len(name) > 40:
             return err("name required (max 40 chars)")
         now = app.config["CLOCK"]()
